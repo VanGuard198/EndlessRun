@@ -25,11 +25,30 @@ public:
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	class USceneComponent* RootScene;
-	
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
-	class UStaticMeshComponent* MyStaticMesh;
-	
+	//
 	// UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
-	// class UStaticMeshComponent* AttachedPoint;
+	// class UStaticMeshComponent* MyStaticMesh;
+	
+	// Blueprint class của đoạn đường (Road Tile)
+	UPROPERTY(EditAnywhere, Category = "Spawner")
+	TSubclassOf<AActor> RoadTileClass;
+
+	// Số lượng đoạn đường tạo ra ban đầu
+	UPROPERTY(EditAnywhere, Category = "Spawner")
+	int32 InitialTileCount = 5;
+
+	// Độ dài của mỗi đoạn đường (phải khớp với mesh asset)
+	UPROPERTY(EditAnywhere, Category = "Spawner")
+	float TileLength = 2000.0f;
+
+	// Tọa độ X mà tại đó tile sẽ bị thu hồi (sau lưng nhân vật)
+	UPROPERTY(EditAnywhere, Category = "Spawner")
+	float DespawnThreshold = -2000.0f;
+
+	UPROPERTY()
+	TArray<TObjectPtr<AActor>> ActiveTiles;
+
+	void SpawnInitialTiles();
+	void RecycleTile();
 
 };
