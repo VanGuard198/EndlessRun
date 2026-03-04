@@ -43,12 +43,15 @@ public:
 
 	// Tọa độ X mà tại đó tile sẽ bị thu hồi (sau lưng nhân vật)
 	UPROPERTY(EditAnywhere, Category = "Spawner")
-	float DespawnThreshold = -2000.0f;
+	float DespawnThreshold = 500.0f;
 
 	UPROPERTY()
 	TArray<TObjectPtr<AActor>> ActiveTiles;
 
 	void SpawnInitialTiles();
 	void RecycleTile();
+	
+	// Thay vì tính toán bằng số, ta lấy tọa độ từ Arrow của Tile cuối cùng
+	FVector GetAttachLocation(AActor* Tile);
 
 };
